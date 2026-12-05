@@ -1,0 +1,1 @@
+Daily JobHunt run. The JobHunt repo is checked out in your working directory. Read `Config/RUN_BOOK.md` and follow it exactly. It is unattended: never ask questions. If `Config/RUN_BOOK.md` is missing or you can't follow it, stop and make your final message `FAILED: <reason>`.

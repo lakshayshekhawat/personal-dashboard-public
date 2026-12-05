@@ -1,0 +1,3 @@
+Furniture, floors and layout art: Pixel Agents (github.com/pixel-agents-hq/pixel-agents), MIT License, see LICENSE.
+Character sprites: MetroCity Free Top Down Character Pack by JIK-A-4 (itch.io), CC0 1.0.
+Character sheets taken from Pixel Agents v1.2.0.

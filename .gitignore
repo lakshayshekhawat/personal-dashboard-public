@@ -1,0 +1,15 @@
+node_modules/
+.env
+Logs/
+Logs/work/
+Resumes/
+Backups/
+*.bak
+*-handoff.md
+SECURITY_AUDIT.md
+fix.js
+*.local.*
+*.secret*
+.claude/
+scripts/local-terms.json
+.impeccable/

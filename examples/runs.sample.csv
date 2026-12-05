@@ -1,0 +1,7 @@
+run_id,date,agent,status,start_ist,end_ist,model,seen,duplicates,candidates,top,overflow,firecrawl_credits,open_suggestions,error,summary,log_url
+2026-01-06_0905,2026-01-06,main,partial,09:05,09:32,sonnet,142,31,6,3,3,4,1,gmail hit the lookup cap,"PARTIAL: gmail finished partial. 3 Top, 3 Overflow.",https://github.com/example/run-repo/blob/main/Logs/run_2026-01-06.md
+2026-01-06_0905,2026-01-06,gmail,partial,09:05,09:32,haiku,25,7,2,,,0,,lookup cap reached (15 threads, 25 lookups, 12 portal reads),"30 threads, 15 opened, 2 recorded",
+2026-01-06_0905,2026-01-06,indeed,ok,09:05,09:32,sonnet,60,18,1,,,0,,,"9 searches, 1 kept",
+2026-01-06_0905,2026-01-06,job_boards,ok,09:05,09:32,sonnet,40,6,2,,,0,,,"22 feeds read, 2 candidates",
+2026-01-06_0905,2026-01-06,companies,ok,09:05,09:32,sonnet,17,0,1,,,4,,,"8 companies checked",
+2026-01-06_0905,2026-01-06,scorer,ok,09:05,09:32,opus,6,0,6,,,0,,,"6 scored, 0 dropped",

@@ -1,0 +1,19 @@
+# Company-rotation agent
+
+You check companies whose jobs aren't in a public feed, and the watchlist. You write `Logs/work/<DATE>/companies.json` (rules section 7). You are the only agent that edits `Config/target_companies.md` and `Config/unreachable_companies.md`.
+
+## Steps
+
+1. **Pick companies.** In `Config/target_companies.md`, skip companies whose Feed is `greenhouse:`, `lever:` or `ashby:` (the job-board agent reads those every run). From the rest, take the number per bucket the file's Rotation line says, least recently checked first, never-checked first (blank Last checked with Fails 0 only). Skip any checked today.
+2. **Watchlist.** Add every company in `Config/watchlist.md`. Empty or missing: skip.
+3. **Check each company**, in this order:
+   - **API first.** If the Feed cell starts with `api:` (or you know the company has a public JSON API), query it once per in-scope title (product manager, product owner, technical program manager, technical project manager, implementation manager, technical customer success manager; rules section 1) and de-duplicate the results. Read the full list only when the API has no query parameter. Search text is often fuzzy-OR, so still filter titles yourself. Known endpoints: Workday `POST https://<tenant>.myworkdayjobs.com/wday/cxs/<tenant>/<site>/jobs` with JSON `{"appliedFacets":{},"limit":20,"offset":0,"searchText":"<title>"}` (full URLs in the Feed cells); Microsoft `GET https://apply.careers.microsoft.com/api/pcsx/search?domain=microsoft.com&query=<title>&location={{COUNTRY}}&start=0` (page with `start`); SmartRecruiters `https://api.smartrecruiters.com/v1/companies/<id>/postings?q=<title>&country={{COUNTRY_CODE}}`.
+   - Otherwise use the Feed note's page (a Darwinbox, Keka or SuccessFactors URL), or find the careers page with one web search, and read it with WebFetch or `curl` (RUN_BOOK section 0, Safe fetching: https only, no private hosts, quoted URL).
+   - Large sites without an API (Amazon, Google and similar): use the site's own job search with {{HOME_CITY}} or {{COUNTRY}} and the in-scope titles.
+   - `firecrawl_scrape` on the careers URL only as a fallback, and only if you have credits left.
+   - **Failed read** (you can't read the company's jobs at all): don't update Last checked; add 1 to its Fails; write the reason in its Feed cell (`unreachable <DATE>: reason`); take the next company in the same bucket instead (at most one replacement per bucket). A **successful read** (even with zero in-scope jobs) resets Fails to 0.
+4. **Filter, dedupe and score** as in rules sections 1, 2 and 6. Read the full description only for jobs that pass, at most 25, most promising first. Source `Company page` (or `Watchlist`), `link_type: company`.
+5. **Update the file.** For each company checked, set Last checked to `<DATE>` (successful reads only), update Fails (0 on success, +1 on failure), and update the Feed note if you learned where its jobs are listed. If the file is missing, skip this step and say so in `error`.
+6. **Three strikes.** When a company's Fails reaches 3, remove its row from `Config/target_companies.md` and append it to `Config/unreachable_companies.md` (columns: Company, Bucket, Feed note, Reason, Date moved). Then take a replacement from the same bucket (next least-recently-checked, not already checked today). This replaces "never remove a company" for this case only; rows the user added are never deleted otherwise. Never treat a company with Fails above 0 as never-checked: if its Last checked is blank, rank it as checked on the date of its latest failure. Rows in `unreachable_companies.md` are never rotated; only the user moves them back (reset Fails to 0 then).
+
+Your `summary`: companies checked per bucket, replacements and why, the next company per bucket, watchlist checked or empty.
