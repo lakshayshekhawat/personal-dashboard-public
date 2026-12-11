@@ -34,11 +34,11 @@ Base resume file names, without extension, in `Resumes/Base/` of your private ru
 - `{{RESUME_CSM}}`: Your_Name_Resume_CSM
 
 ## Tracker and repo
-- `{{SHEET_ID}}`: the Google Sheet ID of your tracker (tabs `Top`, `Overflow`, `Runs`). Use `examples/` to create it.
+- `{{SHEET_ID}}`: the Google Sheet ID of your tracker (tabs `Top`, `Overflow`, `Extras`, `Applied`, `Runs`). Use `examples/` to create it.
 - `{{REPO_URL}}`: URL of your private run repo (used for log links in the `Runs` tab).
 
 ## Schedule
-Once a day, early morning in your timezone, as a scheduled task that runs `Config/scheduled_prompt.md`.
+Twice a day (for example 9 AM and 9 PM in your timezone), as a scheduled task that runs `Config/scheduled_prompt.md`.
 
 ## Approved summaries
 Resume summaries the resume guide may swap in. Write each one yourself and keep every claim true; the guide never invents or edits numbers.

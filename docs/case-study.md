@@ -15,7 +15,7 @@ A job search spreads across email alerts, job boards, company career pages and a
                                          |
                                   scorer agent (stronger model) sets final scores
                                          |
-                      Top / Overflow tabs (one writer) + run log + Runs rows
+                      Top / Overflow / Extras / Applied tabs (one writer) + run log + Runs rows
                                          |
                              dashboard reads Runs, draws the office
 ```

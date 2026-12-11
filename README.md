@@ -14,7 +14,7 @@ A job search is repetitive (sweep, dedupe, score) and fails quietly. This projec
 ```
 scheduled prompt -> main agent -> finders (gmail, indeed, job boards, companies) -> scorer
                         |                                                          |
-                        +--> Top / Overflow tabs (single writer) <-----------------+
+                        +--> Top / Overflow / Extras / Applied tabs (single writer) <-----------------+
                         +--> Runs tab --> dashboard (tasks, calendar, office)
 ```
 - `dashboard/`: one HTML file, no build step. Demo mode needs no accounts.

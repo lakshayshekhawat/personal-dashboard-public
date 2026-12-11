@@ -23,11 +23,12 @@ No company exclusions.
 - Below 4: not recorded.
 - Finder agents give a first-pass score; the scoring agent sets the final one. Use the anchors in `Config/agents/scorer.md` for your first pass too, so the two rarely differ. Seniority is the most common mistake: a role asking 6+ years in role gets 0 or 1 for seniority, never 2.
 
-## 3. Flags (each forces Priority = Overflow)
+## 3. Flags
 
-- `Stale`: see section 1.
-- `No company page`: the description was read, but no posting on the company's own site or ATS was found. Apply link = the portal link.
-- `JD unread`: the description could not be read and no company posting was found. Score from title, company and the alert text.
+- `Stale`: see section 1. Forces Overflow.
+- `No company page`: the description was read, but no posting on the company's own site or ATS was found. Apply link = the portal link. Forces Overflow.
+- `JD unread`: the description could not be read and no company posting was found. Score from title, company and the alert text, with skills at a neutral 2, so the score is provisional (`Config/agents/scorer.md`). Does not force Overflow: a 6+ goes to Top with the flag. The run re-reads the description on the next two runs (`Config/RUN_BOOK.md` section 4).
+- `Reposted, previously rejected` (or `previously expired`): see section 6. Does not force Overflow.
 - Easy Apply-only listings are never recorded.
 
 ## 4. Direct apply links
@@ -47,9 +48,12 @@ Normalise: lowercase; drop punctuation; "Sr"/"Sr." = "Senior", "Mgr" = "Manager"
 
 Job Key = `company|normalised title|city` (or `remote`). Example: `example co|product manager platform apis|austin`.
 
-A job is a duplicate if its Job Key matches, OR its apply URL or ATS job ID matches, OR it is clearly the same role (same company, near-identical title, same city). `Logs/work/<date>/known.tsv` lists every tracker row; check it before you spend any effort on a job, and skip duplicates (count them).
+A job is a duplicate if its Job Key matches, OR its apply URL or ATS job ID matches, OR it is clearly the same role (same company, near-identical title, same city). `Logs/work/<date>/known.tsv` lists every row of the Top, Overflow, Applied and Extras tabs (`tab` column); check it before you spend any effort on a job, and skip duplicates (count them).
 
-If a duplicate shows a newer posted or updated date than the tracker's Posted Date, and its Status is `To apply` or `Stale`, report it under `reposts`. Never report reposts for Applied, Rejected or Skipped rows.
+When a job matches several rows, the first of these that applies decides:
+- Any matching row is `Applied`, or has any Status not named below (e.g. Skipped): a plain duplicate, never reported, never resurfaced.
+- A matching row is `To apply` or `Stale`: a duplicate. If it shows a newer posted or updated date than that row's Posted Date, report it under `reposts`.
+- All matching rows are `Rejected`, `Not available` or `Expired`, and the job's posted date (`date_confidence: exact`) is newer than the newest Posted Date among them: not a duplicate. Record it as a new candidate with flag `Reposted, previously rejected` (`Reposted, previously expired` if all were Expired), and put `Previous: <tab> ID <n>` in `notes`. Otherwise it is a duplicate.
 
 ## 7. Result file (every finder agent writes one)
 

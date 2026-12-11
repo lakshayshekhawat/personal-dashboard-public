@@ -7,7 +7,7 @@ A calendar task manager that stays open all day, plus an illustrated "agent offi
 
 ## 2. Background
 - Job hunting is repetitive and scattered across alerts, boards and career pages. Agents can sweep these daily; a person still needs to see, in one glance, what ran, what failed, and what to do today.
-- The tracker stays in a Google Sheet (tabs `Top`, `Overflow`, `Runs`). The dashboard never edits it.
+- The tracker stays in a Google Sheet (tabs `Top`, `Overflow`, `Extras`, `Applied`, `Runs`). The dashboard never edits it.
 
 ## 3. Objective and key results
 Know what I am doing today, what I finished on any day, and whether the agents ran, in one window.

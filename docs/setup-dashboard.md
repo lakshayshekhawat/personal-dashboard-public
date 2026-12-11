@@ -4,7 +4,7 @@
 Serve the `dashboard/` folder with any static server and open `dashboard.html?demo=1`. The page also starts in demo mode on its own when no Claude runtime is present. Demo mode shows sample tasks and sample runs, labels them as sample data, and saves nothing. `npm test` starts its own server, so it needs none.
 
 ## Run your own copy
-1. Create a Google Sheet with tabs `Top`, `Overflow` and `Runs`. Header rows are in `examples/*.sample.csv`.
+1. Create a Google Sheet with tabs `Top`, `Overflow`, `Extras`, `Applied` and `Runs` (only `Runs` is read by the dashboard). Header rows are in `examples/*.sample.csv`.
 2. In `dashboard/dashboard.html`, edit the `CONFIG` block:
    - `sheetId`: your Sheet ID.
    - `sheetGid`: the `Runs` tab's gid (optional; makes the Sheet link open that tab).

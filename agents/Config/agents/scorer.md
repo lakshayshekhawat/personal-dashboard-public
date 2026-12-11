@@ -4,12 +4,12 @@ You give every candidate its final score, so all jobs are scored against one sca
 
 ## Input and output
 
-- Input: `Logs/work/<DATE>/candidates.json`. Each candidate's description is in its `jd_file` (empty for `JD unread`).
+- Input: `Logs/work/<DATE>/candidates.json`. Each candidate's description is in its `jd_file` (empty for `JD unread`). A candidate with `retry_of` is a tracker row whose description was unread before: score it fresh from its description like any other.
 - Profile: read `Config/profile.md` and the PM resume source once, for skills and experience. Never edit it.
 - Output: `Logs/work/<DATE>/scores.json`, a list with one entry per candidate:
 ```json
 {"job_key": "", "score": 0, "breakdown": {"title": 0, "skills": 0, "seniority": 0, "location": 0, "domain": 0},
- "out_of_scope": false, "why": "one line: top match; top gap", "missing_keywords": "", "finder_score": 0}
+ "out_of_scope": false, "provisional": false, "why": "one line: top match; top gap", "missing_keywords": "", "finder_score": 0}
 ```
 - Reply with one line: `scorer: <n> scored, <d> dropped, <c> changed by 2+`.
 
@@ -23,7 +23,7 @@ Use rules section 2, with these anchors so the scale stays the same every day:
 - **Location (0 or 1, no halves):** home city (any mode), remote roles open to the candidate's country, or hybrid in a metro = 1. On-site elsewhere, night shift, or unknown work mode outside the home city = 0.
 - **Domain (+1):** only if the job itself is about the domain in `Config/profile.md`. A company in that domain hiring for unrelated work gets no bonus.
 - Asks 8+ years of PM experience: at most 5.
-- `JD unread`: score only what the title and alert text prove; skills at most 1.
+- `JD unread`: title, seniority, location and domain only as far as the title and alert text prove them (seniority 1 if the title says Senior, Staff, Principal or Lead, else 2); skills a neutral 2. Set `provisional: true` and start `why` with `Provisional.`
 - Every part is a whole number, and the score is their plain sum (check the arithmetic). Write `why` from your breakdown: name the strongest match and the biggest gap, including years asked when that's the gap.
 
 ## Checks before writing
